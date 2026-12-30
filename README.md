@@ -6,7 +6,7 @@ Ein lokaler MCP-Server in C# für TIA Portal, STEP 7 Classic und STEP 5. Er durc
 
 **Entwicklungsvorschau · .NET 10 · stdio · macOS / Linux / Windows**
 
-[Einrichten](#start) · [Werkzeuge](#werkzeuge) · [Online-Zugriff](#online-zugriff) · [Tests](#tests) · [Produktseite](docs/index.html)
+[Einrichten](#start) · [Werkzeuge](#werkzeuge) · [Online-Zugriff](#online-zugriff) · [Tests](#tests) · [Produktseite](https://jfk-solutions.github.io/siemens-project-file-mcp/)
 
 > „Wo wird Tank.Level am HMI angezeigt? Zeig mir die zugehörige Variable, den Bildnamen und die Fundstelle im Projekt.“
 >
