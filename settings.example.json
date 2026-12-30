@@ -1,0 +1,8 @@
+{
+  "filling": { "kind": "tia", "file": "projects/Filling.zap20" },
+  "panel": { "kind": "tia", "file": "projects/Panel/Panel.ap19", "includeMetadata": true },
+  "conveyor": { "kind": "step7", "file": "projects/Conveyor.zip" },
+  "press": { "kind": "step5", "file": "projects/PRESSST.S5D" },
+  "lab": { "kind": "s71500", "address": "192.0.2.15" },
+  "classic": { "kind": "s7300", "address": "192.0.2.30", "rack": 0, "slot": 2 }
+}
