@@ -28,7 +28,9 @@ Die Tabelle zeigt die vorgesehenen Plattformen. Auf macOS arm64 wurden der MCP-T
 
 ## Start
 
-Das .NET-10-SDK installieren und im Repository ausführen.
+Für veröffentlichte Versionen das Paket `SiemensProjectFileMCP.zip` aus den [GitHub Releases](https://github.com/jfk-solutions/siemens-project-file-mcp/releases) entpacken. Es enthält die Anwendung und ihre Bibliotheken für alle Zielsysteme. Die .NET-10-Runtime separat installieren, `settings.example.json` als `settings.json` kopieren und den absoluten DLL-Pfad im Client verwenden. Lizenz und Projekte gehören nicht zum Download.
+
+Für einen eigenen Build das .NET-10-SDK installieren und im Repository ausführen.
 
 ```sh
 dotnet publish SiemensMcp -c Release -o publish
@@ -149,6 +151,11 @@ Mit einer gültigen lokalen Lizenz und dem Siemens-ECar-Demoarchiv V20 lässt si
 
 ```sh
 python3 tests/ecar.py /pfad/zur/ECar-Demo.zap20
+python3 tests/ecar.py /pfad/zur/ECar-Demo.zap20 --plc
 ```
 
-Der Test öffnet fünf Serverprozesse nacheinander. Er sucht die Roboterbilder per MCP, liest alle Seiten beider Objekte und vergleicht die Namen der Schweißpunktvariablen. Pro Prozess folgen 25 Wiederholungen mit warmem Projektcache. Die Zeiten schließen den Handshake, die KI-Antwort und den Prozessstart aus. Das Archiv ist nicht im Repository enthalten.
+Der Test öffnet fünf Serverprozesse nacheinander. Er sucht die Roboterbilder per MCP, liest alle Seiten beider Objekte und vergleicht die Namen der Schweißpunktvariablen. Mit `--plc` liest er stattdessen den Baustein `01_BodyShop` und folgt in Netzwerk 2 den vier Kontakten von der Stromschiene bis zur Spule `statConveyor`. Pro Prozess folgen 25 Wiederholungen mit warmem Projektcache. Die Zeiten schließen den Handshake, die KI-Antwort und den Prozessstart aus. Das Archiv ist nicht im Repository enthalten.
+
+## Release erstellen
+
+Beim Veröffentlichen eines Releases oder Pre-Releases erstellt der Workflow [Package MCP](.github/workflows/release.yml) aus dem zugehörigen Commit ein portables ZIP und eine SHA-256-Prüfsumme. Der Workflow testet das entpackte Programm und hängt beide Dateien an das Release an. Für einen Probelauf in GitHub Actions „Run workflow“ wählen. Dabei entsteht nur ein Actions-Artefakt. Lokal erzeugt `python3 scripts/package.py` dieselben Dateien in `artifacts/`.

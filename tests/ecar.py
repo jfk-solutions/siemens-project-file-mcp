@@ -1,4 +1,4 @@
-"""Time the ECar V20 robot question over stdio. Supply a local Siemens .zap20 archive."""
+"""Time either ECar V20 question. Run with a local .zap20 path and optional --plc."""
 import json
 import os
 from pathlib import Path
@@ -8,9 +8,45 @@ import subprocess
 import sys
 import tempfile
 import time
+import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 dll = Path(os.environ.get("MCP_TEST_DLL", root / "SiemensMcp/bin/Release/net10.0/SiemensMcp.dll")).resolve()
+
+
+def conveyor(xml):
+    """Follow the LAD power rail through the contacts to the conveyor coil."""
+    networks = ET.fromstring(xml).findall(".//SW.Blocks.CompileUnit")
+    net = networks[1]
+    if "Start Conveyor" not in [node.text for node in net.iter("Text")]:
+        raise ValueError("Unexpected network 2")
+    parts = net.find(".//{*}Parts")
+    symbols = {a.get("UId"): ".".join(c.get("Name") for c in a.iterfind(".//{*}Component"))
+               for a in parts.findall("{*}Access")}
+    elements = {p.get("UId"): p for p in parts.findall("{*}Part")}
+    operands, following = {}, {}
+    for wire in net.findall(".//{*}Wire"):
+        if len(wire) != 2:
+            raise ValueError("Expected unbranched rung")
+        left, right = wire
+        if right.get("Name") == "operand":
+            operands[right.get("UId")] = symbols[left.get("UId")]
+        elif right.get("Name") == "in":
+            following[left.get("UId")] = right.get("UId")
+    current = None
+    conditions = []
+    for _ in range(len(elements)):
+        current = following[current]
+        part = elements[current]
+        if part.get("Name") == "Coil":
+            if operands[current] != "statConveyor":
+                raise ValueError("Unexpected coil")
+            return conditions
+        if part.get("Name") != "Contact":
+            raise ValueError("Unexpected logic")
+        negated = part.find("{*}Negated[@Name='operand']") is not None
+        conditions.append((operands[current], not negated))
+    raise ValueError("Missing conveyor coil")
 
 
 def measure(directory):
@@ -45,7 +81,17 @@ def measure(directory):
                 yield page
                 offset = page["nextOffset"]
 
-        def compare():
+        def plc():
+            start = time.perf_counter_ns()
+            block = next(m for page in pages("search_objects", kind="PlcBlock", query="01_BodyShop")
+                         for m in page["matches"] if m["name"] == "01_BodyShop")
+            xml = "".join(p["content"] for p in pages("read_object", id=block["id"], limit=32000))
+            if conveyor(xml) != [("statAuto", True), ("statStart", True),
+                                 ("robot1.Error", False), ("robot2.Error", False)]:
+                raise RuntimeError("Unexpected conveyor logic")
+            return (time.perf_counter_ns() - start) / 1e6
+
+        def hmi():
             start = time.perf_counter_ns()
             pairs = []
             for page in pages("search_objects", kind="HmiScreen", query="Application_Robot_", limit=100):
@@ -59,6 +105,7 @@ def measure(directory):
 
         request("initialize", dict(protocolVersion="2025-06-18", capabilities={}, clientInfo=dict(name="ecar", version="1")))
         request("notifications/initialized", {}, True)
+        compare = plc if "--plc" in sys.argv[2:] else hmi
         first = compare()
         warm = statistics.median(compare() for _ in range(25))
         process.stdin.close()
