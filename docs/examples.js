@@ -18,10 +18,10 @@ const demos = [
   {
     title: 'Codex CLI',
     start: '$ codex mcp add siemens -- dotnet /opt/mcp/SiemensMcp.dll\n$ codex',
-    prompt: 'Wo suche ich, wenn das Förderband an der Schweißstation stehen bleibt?',
+    prompt: 'Kann Roboter 2 das Band sperren, obwohl Roboter 1 störungsfrei ist?',
     tools: ['search_objects  ·  PlcBlock / BodyShop', 'read_object  ·  01_BodyShop'],
-    answer: 'Beginne in 01_BodyShop. Prüfe zuerst die Bandposition, dann die Robotersequenz und das Schweißende. Für die tatsächliche Ursache brauchst du Live-Werte.',
-    proof: 'Conveyor Middle Position  →  Robot Sequence  →  welding end',
+    answer: 'Ja. In Netzwerk 2 verhindert robot2.Error die Freigabe statConveyor. Beide Roboter müssen fehlerfrei sein, statAuto und statStart müssen anliegen.',
+    proof: '01_BodyShop · NW 2 · Start Conveyor\n813 ms beim ersten MCP-Abruf · 2,22 ms mit Cache',
     mode: 'Codex CLI im Projektordner',
     setup: 'Codex findet den Baustein und ordnet seine Netzwerke ein. Die lokale Konfiguration bestimmt, welche Projekte sichtbar sind.',
     guide: 'https://developers.openai.com/codex/mcp/'
@@ -177,3 +177,52 @@ if(!reduced){
   addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(move)}},{passive:true})
   move()
 }
+
+const contacts = all('[data-input]')
+function simulate() {
+  let power = true
+  const blocked = []
+  contacts.forEach(button => {
+    const active = button.getAttribute('aria-pressed') === 'true'
+    const closed = button.hasAttribute('data-invert') ? !active : active
+    button.querySelector('b').textContent = active ? 'TRUE' : 'FALSE'
+    if (!closed) blocked.push(button.dataset.input)
+    power = power && closed
+    button.classList.toggle('conducting', power)
+    button.classList.toggle('blocking', !closed)
+  })
+  $('#coil').classList.toggle('conducting', power)
+  show('#coil b',power ? 'TRUE' : 'FALSE')
+  show('#verdict',power ? 'Alle vier Bedingungen sind erfüllt. Das Förderband hat Freigabe.'
+    : 'Keine Freigabe. Prüfe '+blocked.join(', ')+'.')
+}
+contacts.forEach(button => button.onclick = () => {
+  button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed') !== 'true'))
+  simulate()
+})
+simulate()
+
+const quantity = $('#quantity')
+function updateQuote() {
+  const count = quantity.valueAsNumber
+  const valid = Number.isSafeInteger(count) && count >= 1
+  const label = count === 1 ? '1 Gerät' : count.toLocaleString('de-DE')+' Geräte'
+  $('#minus').disabled = !valid || count === 1
+  $('#plus').disabled = !valid || count === Number.MAX_SAFE_INTEGER
+  show('#quote strong', valid ? 'Preis auf Anfrage' : 'Anzahl prüfen')
+  show('#quote p', valid ? label+' · 12 Monate' : 'Bitte eine ganze Zahl ab 1 eingeben.')
+  const inquiry = $('#inquiry')
+  if (!valid) {
+    inquiry.removeAttribute('href')
+    inquiry.setAttribute('aria-disabled','true')
+    return
+  }
+  inquiry.removeAttribute('aria-disabled')
+  const subject = 'Siemens Project File MCP · Jahreslizenz für '+label
+  const body = 'Hallo JFK Solutions,\r\n\r\nbitte sendet mir ein Angebot für Siemens Project File MCP für '+label+' und eine Laufzeit von 12 Monaten.\r\n\r\nFirma (optional)\r\nVorhandene Lizenzen (optional)\r\n\r\nVielen Dank!'
+  inquiry.href = 'mailto:licence@jfk-solutions.de?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+}
+quantity.oninput = updateQuote
+$('#minus').onclick = () => { quantity.stepDown(); updateQuote() }
+$('#plus').onclick = () => { quantity.stepUp(); updateQuote() }
+updateQuote()

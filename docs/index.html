@@ -13,8 +13,8 @@
 <body>
 <header><nav class="wrap">
 <a class="brand" href="#top"><svg viewBox="0 0 42 30" width="29" aria-hidden="true"><path fill="currentColor" d="M0 29 11 1h8L8 29zm11 0L22 1h8L19 29zm11 0L33 1h8L30 29z"/></svg> JFK Solutions</a>
-<div><a href="#demo">Demos</a><a href="#hmi">WinCC</a><a href="#tempo">Tempo</a><a href="#technik">Technik</a></div>
-<a class="git" href="https://github.com/jfk-solutions/siemens-project-file-mcp">GitHub ↗</a></nav></header>
+<div><a href="#demo">Demos</a><a href="#hmi">WinCC</a><a href="#sps">SPS</a><a href="#tempo">Tempo</a><a href="#technik">Technik</a></div>
+<a class="git" href="#lizenz">Jahreslizenz</a></nav></header>
 <main id="top">
 <section class="hero">
 <div class="intro">
@@ -89,16 +89,46 @@
 <div class="answergrid reveal"><h3>Beide Bilder verwenden dieselben drei Variablennamen.</h3><div><p>Eine Änderung kann also beide Anzeigen betreffen. Für eine sichere Aussage musst du noch die Geräte und Verbindungen vergleichen. Aus den Namen allein folgt keine gemeinsame Ansteuerung der Roboter.</p><p class="note">Schematische Darstellung der gefundenen HMI-Referenzen. Der Server liest die Bildstruktur und Skripte aus. Ein Screenshot-Export ist nicht enthalten.</p></div></div>
 </section>
 
+<section class="logic" id="sps"><div class="wrap section">
+<div class="reveal"><p class="eyebrow">SPS-Programm · Siemens ECar V20</p>
+<h2>Roboter 1 läuft.<br>Warum steht das Band?</h2>
+<p class="lead">„Kann ein Fehler an Roboter 2 das Förderband sperren, obwohl Roboter 1 störungsfrei ist?“</p></div>
+<div class="rung reveal">
+<div class="machinebar"><span>01_BodyShop</span><span>NW 2 · Start Conveyor</span></div>
+<div class="ladder" role="group" aria-label="Eingänge der simulierten Förderbandlogik">
+<button aria-pressed="true" data-input="statAuto"><span>statAuto</span><i>┤ ├</i><b>TRUE</b></button>
+<button aria-pressed="true" data-input="statStart"><span>statStart</span><i>┤ ├</i><b>TRUE</b></button>
+<button aria-pressed="false" data-input="robot1.Error" data-invert><span>robot1.Error</span><i>┤╱├</i><b>FALSE</b></button>
+<button aria-pressed="true" data-input="robot2.Error" data-invert><span>robot2.Error</span><i>┤╱├</i><b>TRUE</b></button>
+<div id="coil"><span>statConveyor</span><i>─( )─</i><b>FALSE</b></div>
+</div>
+<p id="verdict" aria-live="polite">Roboter 2 meldet einen Fehler. Die Freigabe fehlt.</p>
+<p class="note">Wähle die vier Eingänge, um ihren Einfluss zu testen. Das Beispiel simuliert die Logik aus dem Baustein und hat keine Verbindung zu einer CPU.</p>
+</div>
+<div class="answergrid reveal"><h3>Ein Fehler genügt.</h3><div><p>Die beiden Fehlerkontakte liegen in Reihe. Nur wenn <code>statAuto</code> und <code>statStart</code> aktiv sind und keiner der Roboter einen Fehler meldet, wird <code>statConveyor</code> gesetzt.</p><p class="note">Das erklärt eine mögliche Sperre. Für die Diagnose an der laufenden Anlage sind die aktuellen Signalwerte entscheidend.</p></div></div>
+</div></section>
+
 <section id="tempo" class="speed"><div class="wrap section">
-<div class="reveal"><p class="eyebrow">Praxistest · Siemens ECar V20</p><h2>Vom Archiv zum Signal.</h2><p class="lead">306,6 MB. 4.798 Objekte. Wir haben gemessen, wie lange es dauert, beide Roboterbilder aus dem Archiv zu lesen und die drei Signalnamen zu vergleichen.</p></div>
-<div class="times reveal"><div><strong>930</strong> ms<p>Erster Abruf</p></div><div><strong>4,45</strong> ms<p>Erneuter Abruf</p></div></div>
+<div class="reveal"><p class="eyebrow">Praxistest mit Siemens-Beispielprojekten</p><h2>Vom Archiv zum Signal.</h2>
+<p class="lead">Wir haben die SPS-Logik und die HMI-Referenzen im selben ECar-Projekt geprüft. Jede Messung beginnt mit einem frisch gestarteten Server.</p></div>
+<div class="archives reveal">
+<article><p>Siemens ECar · V20</p><strong>306,6 MB</strong><small>ZAP20 · 4.798 Objekte</small><p>212 SPS-Bausteine, 308 HMI-Bilder und 270 WinCC-Skripte. Beide Messreihen stammen aus diesem Archiv.</p></article>
+<article><p>Siemens EcoLe 3Gen · V17</p><strong>322,7 MB</strong><small>ZIP · Beitrag 109746940</small><p>Die lokale Kopie enthält einen beschädigten Datenbankeintrag. Deshalb weisen wir für dieses Beispiel keine Laufzeit aus.</p></article>
+</div>
+<div class="bench reveal">
+<div class="benchrow"><span>Abfrage in ECar V20</span><span>Erster Abruf</span><span>Mit Cache</span></div>
+<div class="benchrow"><a href="#sps">SPS · Förderband ↗</a><strong>813 ms</strong><strong>2,22 ms</strong></div>
+<div class="benchrow"><a href="#hmi">HMI · Schweißpunkte ↗</a><strong>930 ms</strong><strong>4,45 ms</strong></div>
+<p class="note">Gemessen vom MCP-Aufruf bis zum geprüften Ergebnis im Testclient. Die Zeit für die Formulierung der KI-Antwort kommt hinzu.</p>
+</div>
+<h3>HMI-Vergleich mit TIA Portal</h3>
 <div class="comparison reveal">
 <div><h3>Project File MCP</h3><p>Archiv direkt durchsuchen, zwei Bilder auslesen und die Namen im Testclient vergleichen.</p><div class="bar"><i></i></div><small>0,930 Sekunden · gemessen</small></div>
 <div><h3>TIA Portal V20</h3><p>Archiv dearchivieren, Projekt öffnen, beide HMI-Bilder aufrufen und die Variablen vergleichen.</p>
 <div class="timer"><button id="clock">Eigene Zeit messen</button><output id="elapsed">00:00,0</output><button aria-label="Stoppuhr zurücksetzen" id="reset">↺</button></div>
 <small id="compare">Keine Vergleichsmessung in TIA Portal verfügbar.</small></div>
 </div>
-<details><summary>So haben wir gemessen</summary><p>macOS arm64 · Apple M6 · .NET 10 · lokales ZAP20-Archiv. Gemessen ab der ersten MCP-Anfrage nach dem Handshake, inklusive stdio, Projekteinlesen, Bildkonvertierung, Seitennavigation und Auswertung im Python-Client. Der erste Wert ist der Median von fünf frischen Prozessen, der zweite der Median der fünf Sitzungsmediane mit je 25 Wiederholungen. Der Betriebssystemcache wurde nicht geleert. <a href="https://github.com/jfk-solutions/siemens-project-file-mcp/blob/main/tests/ecar.py">Messskript ↗</a></p><p>Die Messung enthält weder Modelllaufzeit noch Prozessstart. Für den manuellen Vergleich die Uhr beim Öffnen des Archivs starten und nach dem Abgleich der drei Variablennamen in beiden Bildern stoppen. Die Zeit bleibt in deinem Browser. <a href="https://docs.tia.siemens.cloud/r/en-us/v20/editing-projects/archiving-and-retrieving-projects/retrieving-compressed-project">Ablauf in TIA Portal ↗</a></p></details>
+<details><summary>So haben wir gemessen</summary><p>macOS arm64 · Apple M6 · .NET 10 · lokales ZAP20-Archiv. Gemessen ab der ersten MCP-Anfrage nach dem Handshake, inklusive stdio, Projekteinlesen, Konvertierung, Seitennavigation und Auswertung im Python-Client. Der SPS-Test liest den Baustein 01_BodyShop als XML und verfolgt die vier Kontakte bis zur Spule in Netzwerk 2. Der HMI-Test liest beide Roboterbilder und vergleicht die drei Variablennamen. Je Abfrage zeigen wir den Median der ersten Abrufe aus fünf Prozessen und den Median der fünf Sitzungsmediane mit je 25 Wiederholungen. Der Betriebssystemcache wurde nicht geleert. <a href="https://github.com/jfk-solutions/siemens-project-file-mcp/blob/main/tests/ecar.py">Messskript ↗</a></p><p>Die Messung enthält weder Modelllaufzeit noch Prozessstart. Für den manuellen Vergleich die Uhr beim Öffnen des Archivs starten und nach dem Abgleich der drei Variablennamen in beiden Bildern stoppen. Die Zeit bleibt in deinem Browser. <a href="https://docs.tia.siemens.cloud/r/en-us/v20/editing-projects/archiving-and-retrieving-projects/retrieving-compressed-project">Ablauf in TIA Portal ↗</a></p></details>
 </div></section>
 
 <section id="flotte" class="wrap section">
@@ -112,7 +142,22 @@
 <details open><summary>Projektdateien und Archive</summary><p>TIA Portal, STEP 7 Classic und STEP 5 auf macOS, Linux und Windows. Der erste Zugriff erstellt ein Verzeichnis, weitere Abfragen nutzen den Cache. Lokal getestet mit TIA V20, STEP 7 und synthetischen STEP-5-Daten auf macOS.</p></details>
 <details><summary>Online-Zugriff auf Steuerungen</summary><p>S7-1500 über S7CommPlus, S7-300 und S7-400 online vorerst nur auf Windows. Schreibzugriffe sind standardmäßig gesperrt. Die Validierung mit realen CPUs steht aus.</p></details>
 <details><summary>Lokaler Betrieb und Lizenz</summary><p>Du brauchst .NET 10, einen MCP-fähigen Client und eine gültige TiaFileFormat-Lizenz. Der Server läuft lokal über stdio. Welche Daten dein Client an ein Modell überträgt, hängt von seiner Konfiguration ab.</p></details>
-<a class="primary" href="https://github.com/jfk-solutions/siemens-project-file-mcp#start">Zur Client-Doku ↗</a>
-</div></section></main>
-<footer class="wrap"><strong>JFK Solutions</strong><span>Unabhängige Entwicklungsvorschau. Kein Angebot der Siemens AG.</span><a href="#top">Nach oben ↑</a></footer>
+<a class="primary" href="https://github.com/jfk-solutions/siemens-project-file-mcp#start">Zur Einrichtung ↗</a>
+</div></section>
+<section id="lizenz" class="wrap section">
+<div class="reveal"><p class="eyebrow">Siemens Project File MCP</p><h2>Eine Jahreslizenz.</h2>
+<p class="lead">Für alle, die Siemens-Projekte im eigenen KI-Client oder in automatisierten Abläufen durchsuchen wollen.</p></div>
+<div class="offer reveal">
+<div><h3>Lokaler MCP-Server</h3><p>12 Monate pro Gerät. Wähle die Anzahl der Rechner, auf denen der Server laufen soll.</p>
+<ul><li>TIA Portal, STEP 7 und STEP 5</li><li>SPS-Bausteine, WinCC-Bilder und Skripte</li><li>Lokaler Betrieb mit .NET 10</li></ul></div>
+<div class="order"><label for="quantity">Anzahl der Geräte</label>
+<div class="quantity"><button aria-label="Ein Gerät weniger" id="minus">−</button><input id="quantity" type="number" inputmode="numeric" min="1" step="1" value="1"><button aria-label="Ein Gerät mehr" id="plus">+</button></div>
+<div id="quote" aria-live="polite"><strong>Preis auf Anfrage</strong><p>1 Gerät · 12 Monate</p></div>
+<a class="primary" id="inquiry" href="mailto:licence@jfk-solutions.de?subject=Siemens%20Project%20File%20MCP%20Jahreslizenz">Angebot anfragen ↗</a>
+<p class="note">Öffnet eine unverbindliche E-Mail-Anfrage an <a href="mailto:licence@jfk-solutions.de">licence@jfk-solutions.de</a>.</p></div>
+</div>
+<p class="note">KI-Dienste sind separat zu beziehen. Du nutzt schon den PLC Project Viewer oder hast eine TiaFileFormat-Lizenz? Gib das bei der Anfrage an, damit wir den vorhandenen Lizenzumfang prüfen können.</p>
+</section>
+</main>
+<footer class="wrap"><strong>JFK Solutions</strong><span>Unabhängige Entwicklungsvorschau. Kein Angebot der Siemens AG.</span><a href="https://github.com/jfk-solutions/siemens-project-file-mcp">GitHub ↗</a><a href="https://plcprojectviewer.com/de/impressum/">Impressum ↗</a><a href="#top">Nach oben ↑</a></footer>
 </body></html>

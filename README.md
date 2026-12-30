@@ -50,6 +50,8 @@ Dateipfade gelten relativ zur Konfigurationsdatei. Bei einem entpackten Projekt 
 
 Beim Start prüft der Server für alle Quellen die Lizenz über den Lizenzanbieter von TiaFileFormat. Die gültige Datei als `tiafileformat.license` neben `SiemensMcp.dll` bereitstellen. Für lokale Tests kann ein symbolischer Link auf die externe Datei verwendet werden. Die Lizenz wird weder in den Build eingebettet noch von der Anwendung hochgeladen. Bei fehlender oder ungültiger Lizenz beendet sich der Prozess vor dem MCP-Handshake mit Exitcode 3.
 
+Für den eigenständigen Server kannst du eine [Jahreslizenz pro Gerät anfragen](https://jfk-solutions.github.io/siemens-project-file-mcp/#lizenz). Die Lizenzdatei wird separat bereitgestellt. Ein Aktivierungscode des PLC Project Viewer lässt sich nicht direkt als Lizenzdatei einsetzen.
+
 Aktuell schaltet jede vom Anbieter akzeptierte TiaFileFormat-Lizenz den gesamten Server frei. Eine separate MCP-Produktberechtigung wird nicht ausgewertet.
 
 ### MCP-Client
