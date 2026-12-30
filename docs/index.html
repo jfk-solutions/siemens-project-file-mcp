@@ -8,31 +8,21 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/space.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script defer src="rack.js"></script><script defer src="examples.js"></script>
+<script defer src="examples.js"></script>
 </head>
 <body>
 <header><nav class="wrap">
 <a class="brand" href="#top"><svg viewBox="0 0 42 30" width="29" aria-hidden="true"><path fill="currentColor" d="M0 29 11 1h8L8 29zm11 0L22 1h8L19 29zm11 0L33 1h8L30 29z"/></svg> JFK Solutions</a>
-<div><a href="#demo">Demos</a><a href="#hmi">WinCC</a><a href="#sps">SPS</a><a href="#tempo">Tempo</a><a href="#technik">Technik</a></div>
+<div><a href="#player">Demos</a><a href="#hmi">WinCC</a><a href="#sps">SPS</a><a href="#tempo">Tempo</a><a href="#technik">Technik</a></div>
 <a class="git" href="#lizenz">Jahreslizenz</a></nav></header>
 <main id="top">
-<section class="hero">
-<div class="intro">
-<p class="product">Siemens Project File MCP</p>
-<h1>Was steuert was?</h1>
-<p>Frag Claude oder Codex, wie deine Anlage funktioniert. <br>Direkt aus dem Siemens-Projekt. Ohne TIA Portal.</p>
-<div class="actions"><a class="primary" href="#player"><svg viewBox="0 0 12 14" width="12" aria-hidden="true"><path fill="currentColor" d="M1 1L11 7 1 13Z"/></svg> Demos ansehen</a><a class="link" href="#tempo">Messwerte <span>↘</span></a></div>
-</div>
-<figure id="machine">
-<svg id="rack" viewBox="0 0 760 670" role="img" aria-label="Räumliche Illustration einer SPS mit CPU, Ein- und Ausgabemodulen"></svg>
-<div class="callout left">01_BodyShop <b>FB</b></div>
-<div class="callout right">WeldingPoint2 <b>INT</b></div>
-</figure>
-</section>
 <section class="cinema" id="demo">
 <div class="wrap">
-<div class="reveal"><p class="eyebrow">Vier Clients. Ein Projekt.</p>
-<h2>Zeig mir, wie.</h2><p class="lead">Wähle deinen Client und sieh zu, wie aus einer Frage eine überprüfbare Fundstelle wird.</p></div>
+<div class="intro">
+<p class="product">Siemens Project File MCP</p>
+<h1>Dein TIA-Projekt in Claude und Codex.</h1>
+<p>Claude und Codex lesen über den lokalen MCP-Server Bausteine und WinCC-Bilder direkt aus deinem Projektarchiv. Ohne TIA Portal.</p>
+</div>
 <div id="player" class="tabs" role="group" aria-label="Demo auswählen">
 <button aria-pressed="true" data-client="0">Claude Code <span>CLI</span></button>
 <button aria-pressed="false" data-client="1">Codex CLI</button>
@@ -41,8 +31,9 @@
 </div>
 <div class="stage">
 <div id="window">
-<div class="titlebar"><span class="dots"></span><strong id="client">Claude Code</strong><span> ECar · V20</span></div>
+<div class="titlebar"><span class="dots"></span><strong id="client">Claude Code</strong><span>Siemens MCP · stdio</span></div>
 <div id="scene">
+<div class="file"><b>ZAP20</b> Siemens ECar <span>306,6 MB · lokal</span></div>
 <div class="start" id="start"></div>
 <div id="prompt"></div>
 <div id="tools"></div>
@@ -52,47 +43,61 @@
 <div class="controls"><button id="pause" aria-label="Pause">Ⅱ</button><div class="track"><div id="progress"></div></div><button id="replay" aria-label="Demo wiederholen">↻</button></div>
 </div>
 <div class="caption"><div><strong id="mode"></strong><p id="setup"></p></div><a id="guide" href="https://github.com/jfk-solutions/siemens-project-file-mcp#start">Client-Doku ↗</a></div>
-<p class="note">Animierte Beispiele auf Basis des Siemens-ECar-Projekts. Die Dialoge sind nachgestellt, die Wiedergabezeit ist frei gewählt.</p>
+<p class="note">Nachgestellter Dialog mit Ergebnissen aus dem Siemens-ECar-Archiv. <a href="#hmi">MCP-Aufrufe ansehen ↗</a> · <a href="#tempo">Zu den gemessenen Abrufzeiten ↗</a></p>
 </div></section>
 
 <section id="hmi" class="wrap section">
-<div class="reveal"><p class="eyebrow">WinCC im Detail</p>
-<h2>Zwei Roboter.<br>Ein Schweißpunkt?</h2>
-<p class="lead">„Wenn ich Schweißpunkt 2 links ändere, kann das auch die Anzeige rechts beeinflussen?“</p></div>
-<div class="assembly reveal">
-<div class="machinebar"><span>BodyShop</span><span>Siemens ECar &nbsp; / &nbsp; V20</span></div>
-<svg viewBox="0 0 900 328" aria-label="Schematische Darstellung zweier Schweißroboter mit drei gemeinsamen Signalnamen" role="img">
-<defs>
-<linearGradient id="steel" x2="0.15" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#bac1ce"/></linearGradient>
-<linearGradient id="motor" x2="0.6" y2="1"><stop stop-color="#535a6b"/><stop offset="1" stop-color="#15191f"/></linearGradient>
-<g id="arm" stroke="#9198a3" stroke-width="1">
-<path d="M76 276h151l-16-32H92Z" fill="url(#motor)"/>
-<path d="M113 246V188L58 96l53-29 66 124v55Z" fill="url(#steel)"/>
-<path d="M80 79l127-45 114 108-22 26-112-76-88 20Z" fill="url(#steel)"/>
-<path d="M99 77l106-28 91 88-99-66-94 24Z" fill="#9098a7"/>
-<path d="M301 135l53 39-21 25-43-42Z" fill="url(#motor)"/>
-<path d="M344 186l37 28" stroke="#555f6d" stroke-width="9"/>
-<g fill="url(#motor)"><circle cx="144" cy="210" r="36"/><circle cx="90" cy="86" r="34"/><circle cx="200" cy="64" r="28"/><circle cx="305" cy="152" r="22"/></g>
-<g fill="url(#steel)"><circle cx="144" cy="210" r="23"/><circle cx="90" cy="86" r="21"/><circle cx="200" cy="64" r="17"/><circle cx="305" cy="152" r="13"/></g>
-</g></defs>
-<ellipse cx="451" cy="277" rx="415" ry="15" fill="#e0e3e9"/>
-<g class="robot robot-l"><use href="#arm"/></g><g class="robot robot-r"><use href="#arm" transform="translate(900 0) scale(-1 1)"/></g>
-<path d="M331 259l21-33h196l21 33Z" fill="url(#steel)" stroke="#b1b8c5"/>
-<path d="M140 283H760" stroke="#bec5ce"/>
-<g id="sparks" stroke="#1468ff" stroke-width="2"><path d="M450 207v-23m11 27 16-21m-39 21-16-21m46 31 16-5m-52 5-16-5"/></g><path id="signal" d="M90 86Q290 8 450 226Q610 8 810 86" stroke="#1468ff" stroke-width="3" stroke-dasharray="7 7" class="flow" fill="none"/>
-<g fill="#1468ff"><circle cx="90" cy="86" r="7"/><circle cx="810" cy="86" r="7"/><circle id="spot" cx="450" cy="226" r="9"/></g>
-<g font-family="Mono, monospace" fill="#394151" font-size="16" text-anchor="middle"><text x="145" y="313">Robot_Left</text><text x="755" y="313">Robot_Right</text></g>
-</svg>
-<div class="points" aria-label="Schweißpunkt auswählen"><button data-point="1" aria-pressed="false">Punkt 1</button><button data-point="2" aria-pressed="true">Punkt 2</button><button data-point="3" aria-pressed="false">Punkt 3</button></div>
-<div class="tag" aria-live="polite">BodyShop_WeldingPoint2</div>
+<div class="reveal">
+<p class="eyebrow">WinCC · Verwendungsstellen finden</p>
+<h2>Wo wird diese Variable verwendet?</h2>
+<p class="lead">Du willst <code>BodyShop_WeldingPoint2</code> umbenennen. Statt jedes Bild einzeln zu öffnen, fragst du Claude, welche Anzeigen du prüfen musst.</p>
 </div>
-<div class="answergrid reveal"><h3>Beide Bilder verwenden dieselben drei Variablennamen.</h3><div><p>Eine Änderung kann also beide Anzeigen betreffen. Für eine sichere Aussage musst du noch die Geräte und Verbindungen vergleichen. Aus den Namen allein folgt keine gemeinsame Ansteuerung der Roboter.</p><p class="note">Schematische Darstellung der gefundenen HMI-Referenzen. Der Server liest die Bildstruktur und Skripte aus. Ein Screenshot-Export ist nicht enthalten.</p></div></div>
+<div class="trace reveal">
+<div class="query">
+<div class="query-head"><strong>Deine Frage an Claude</strong><button class="copy" data-copy="question">Frage kopieren</button></div>
+<p id="question">Durchsuche das ECar-Projekt nach BodyShop_WeldingPoint2. Trenne WinCC-Bilder von Bibliothekseinträgen. Nenne mir für die PC-Detailansicht die betroffenen Bedienelemente und Eigenschaften.</p>
+</div>
+<div class="requests">
+<span class="step">01</span><div><h3>Der MCP-Server durchsucht das Archiv.</h3>
+<p>Claude ruft <code>search_objects</code> auf. Der Server sucht im Inhalt aller 308 Objekte vom Typ <code>HmiScreen</code>.</p>
+<details><summary>Suchaufruf ansehen</summary><pre>{
+  "name": "search_objects",
+  "arguments": {
+    "source": "test",
+    "kind": "HmiScreen",
+    "query": "BodyShop_WeldingPoint2",
+    "fullText": true,
+    "limit": 100
+  }
+}</pre></details>
+<p class="matches"><strong>31 Treffer</strong> in 17 Bildobjekten und 14 Einträgen der Projektbibliothek.</p></div>
+<span class="step">02</span><div><h3>Claude liest die gefundenen Bilder.</h3>
+<p>Mit <code>read_object</code> ruft der Client die Bildstruktur ab. Wähle eine der drei geprüften Fundstellen.</p>
+<div class="inspector">
+<div class="files" role="group" aria-label="Fundstelle wählen">
+<button data-result="0" aria-pressed="true">PC · Detailansicht</button>
+<button data-result="1" aria-pressed="false">PC · Einstellungen</button>
+<button data-result="2" aria-pressed="false">Panel · Übersicht</button>
+</div>
+<div class="evidence" aria-live="polite">
+<p id="result-path"></p>
+<strong id="result-name"></strong>
+<div id="properties"></div>
+<p id="meaning"></p>
+<details><summary>Objektaufruf ansehen</summary><pre id="payload"></pre><p>Die ID gilt nur in dieser Sitzung. Für lange Objekte folgt der Client dem Feld <code>nextOffset</code>.</p></details>
+</div>
+</div></div>
+<span class="step">03</span><div><h3>Du weißt, was du testen musst.</h3>
+<p>„Prüfe in der PC-Detailansicht die Hintergrundfarbe von <code>Circle_2</code> und die Beschriftung von <code>Text_13</code>. Beide greifen auf <code>BodyShop_WeldingPoint2</code> zu. Kontrolliere auch die beiden Faceplates im Einstellungsbild.“</p></div>
+</div>
+</div>
+<p class="note">Die vollständige Suche in allen 308 HMI-Objekten dauerte in diesem Durchlauf 8,18 Sekunden. Hier siehst du einen aufgezeichneten Auszug aus dem ECar-Projekt V20. Die Volltextsuche findet Namensvorkommen, auch wenn sie in verschiedenen Geräten liegen.</p>
 </section>
 
 <section class="logic" id="sps"><div class="wrap section">
 <div class="reveal"><p class="eyebrow">SPS-Programm · Siemens ECar V20</p>
-<h2>Roboter 1 läuft.<br>Warum steht das Band?</h2>
-<p class="lead">„Kann ein Fehler an Roboter 2 das Förderband sperren, obwohl Roboter 1 störungsfrei ist?“</p></div>
+<h2>Was sperrt das Förderband?</h2>
+<p class="lead">Codex sucht über <code>search_objects</code> den Baustein <code>01_BodyShop</code>. Der MCP-Server liefert mit <code>read_object</code> dessen Automation XML. Aus den Kontakten und Verbindungen in Netzwerk 2 ergibt sich diese Freigabelogik.</p></div>
 <div class="rung reveal">
 <div class="machinebar"><span>01_BodyShop</span><span>NW 2 · Start Conveyor</span></div>
 <div class="ladder" role="group" aria-label="Eingänge der simulierten Förderbandlogik">
@@ -105,7 +110,7 @@
 <p id="verdict" aria-live="polite">Roboter 2 meldet einen Fehler. Die Freigabe fehlt.</p>
 <p class="note">Wähle die vier Eingänge, um ihren Einfluss zu testen. Das Beispiel simuliert die Logik aus dem Baustein und hat keine Verbindung zu einer CPU.</p>
 </div>
-<div class="answergrid reveal"><h3>Ein Fehler genügt.</h3><div><p>Die beiden Fehlerkontakte liegen in Reihe. Nur wenn <code>statAuto</code> und <code>statStart</code> aktiv sind und keiner der Roboter einen Fehler meldet, wird <code>statConveyor</code> gesetzt.</p><p class="note">Das erklärt eine mögliche Sperre. Für die Diagnose an der laufenden Anlage sind die aktuellen Signalwerte entscheidend.</p></div></div>
+<div class="answergrid reveal"><h3>Schon ein Roboterfehler sperrt die Freigabe.</h3><div><p>Die beiden Fehlerkontakte liegen in Reihe. Nur wenn <code>statAuto</code> und <code>statStart</code> aktiv sind und keiner der Roboter einen Fehler meldet, wird <code>statConveyor</code> gesetzt.</p><p class="note">Das erklärt eine mögliche Sperre. Für die Diagnose an der laufenden Anlage sind die aktuellen Signalwerte entscheidend.</p></div></div>
 </div></section>
 
 <section id="tempo" class="speed"><div class="wrap section">
@@ -118,12 +123,12 @@
 <div class="bench reveal">
 <div class="benchrow"><span>Abfrage in ECar V20</span><span>Erster Abruf</span><span>Mit Cache</span></div>
 <div class="benchrow"><a href="#sps">SPS · Förderband ↗</a><strong>813 ms</strong><strong>2,22 ms</strong></div>
-<div class="benchrow"><a href="#hmi">HMI · Schweißpunkte ↗</a><strong>930 ms</strong><strong>4,45 ms</strong></div>
+<div class="benchrow"><a href="#hmi">HMI · Bildvergleich ↗</a><strong>930 ms</strong><strong>4,45 ms</strong></div>
 <p class="note">Gemessen vom MCP-Aufruf bis zum geprüften Ergebnis im Testclient. Die Zeit für die Formulierung der KI-Antwort kommt hinzu.</p>
 </div>
 <h3>HMI-Vergleich mit TIA Portal</h3>
 <div class="comparison reveal">
-<div><h3>Project File MCP</h3><p>Archiv direkt durchsuchen, zwei Bilder auslesen und die Namen im Testclient vergleichen.</p><div class="bar"><i></i></div><small>0,930 Sekunden · gemessen</small></div>
+<div><h3>Project File MCP</h3><p>Die beiden Bilder Robot_Left und Robot_Right aus dem Archiv lesen und ihre drei Variablennamen vergleichen. Die Volltextsuche über alle 308 HMI-Objekte ist eine separate Abfrage.</p><div class="bar"><i></i></div><small>0,930 Sekunden · gemessen</small></div>
 <div><h3>TIA Portal V20</h3><p>Archiv dearchivieren, Projekt öffnen, beide HMI-Bilder aufrufen und die Variablen vergleichen.</p>
 <div class="timer"><button id="clock">Eigene Zeit messen</button><output id="elapsed">00:00,0</output><button aria-label="Stoppuhr zurücksetzen" id="reset">↺</button></div>
 <small id="compare">Keine Vergleichsmessung in TIA Portal verfügbar.</small></div>
@@ -133,8 +138,8 @@
 
 <section id="flotte" class="wrap section">
 <div class="reveal"><p class="eyebrow">Projektübergreifende Suche</p><h2>Und in 48 Projekten?</h2>
-<p class="lead">„Welche Linien verwenden noch den alten FB41?“ Lass deinen Client alle freigegebenen Archive prüfen und die Treffer zusammenfassen.</p></div>
-<div class="fleet reveal"><div id="cells"></div><div class="scanbar"><button class="primary" id="scan">Beispiel starten</button><span id="summary" aria-live="polite">48 Archive bereit</span></div></div>
+<p class="lead">„In welchen Projekten finde ich FB41?“ Der Client holt mit <code>list_sources</code> die freigegebenen Projektquellen und ruft für jede Quelle <code>search_objects</code> auf.</p></div>
+<div class="fleet reveal"><div id="scan-call">list_sources() → 48 Projekte</div><div id="cells"></div><div class="scanbar"><button class="primary" id="scan">Beispiel starten</button><span id="summary" aria-live="polite">48 Archive bereit</span></div></div>
 <p class="note">Simulation mit fiktiven Linien. Der Client ruft die Projektsuche je Quelle auf. Das Tempo der Animation ist kein Benchmark.</p>
 </section>
 <section id="technik" class="tech"><div class="wrap section"><p class="eyebrow">Installation</p>

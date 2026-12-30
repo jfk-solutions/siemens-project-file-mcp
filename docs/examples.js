@@ -6,20 +6,20 @@ const pad = n => String(n).padStart(2, '0')
 const demos = [
   {
     title: 'Claude Code',
-    start: '$ claude mcp add --transport stdio siemens -- dotnet /opt/mcp/SiemensMcp.dll\n$ claude',
-    prompt: 'Verwenden beide Roboterbilder dieselbe Variable für Schweißpunkt 2?',
-    tools: ['search_objects  ·  HmiScreen / Application_Robot_', 'read_object  ·  Robot_Left + Robot_Right'],
-    answer: 'Ja. In beiden Bildern steht BodyShop_WeldingPoint2. Ob beide auf dieselbe SPS-Adresse zugreifen, ist damit noch offen.',
-    proof: 'Robot_Left    →  BodyShop_WeldingPoint2\nRobot_Right   →  BodyShop_WeldingPoint2',
+    start: '$ claude',
+    prompt: 'Ich will BodyShop_WeldingPoint2 umbenennen. Wo muss ich im HMI nacharbeiten?',
+    tools: ['siemens.search_objects  ·  BodyShop_WeldingPoint2  →  31 Treffer', 'siemens.read_object  ·  02_ECar_BodyShop_Details'],
+    answer: 'Prüfe 17 Bildobjekte und 14 Bibliothekseinträge. Allein in der PC-Detailansicht steuert die Variable zwei Anzeigen.',
+    proof: 'Circle_2  →  Hintergrundfarbe\nText_13   →  Anzeigetext',
     mode: 'Claude Code im Terminal',
-    setup: 'Den stdio-Server einmal registrieren. Die Demo setzt eine settings.json im Arbeitsverzeichnis und eine Lizenz neben der DLL voraus.',
+    setup: 'Registriere den lokalen Server einmal mit claude mcp add. Danach kannst du Fragen direkt im Terminal stellen.',
     guide: 'https://code.claude.com/docs/en/mcp'
   },
   {
     title: 'Codex CLI',
-    start: '$ codex mcp add siemens -- dotnet /opt/mcp/SiemensMcp.dll\n$ codex',
+    start: '$ codex',
     prompt: 'Kann Roboter 2 das Band sperren, obwohl Roboter 1 störungsfrei ist?',
-    tools: ['search_objects  ·  PlcBlock / BodyShop', 'read_object  ·  01_BodyShop'],
+    tools: ['siemens.search_objects  ·  PlcBlock / 01_BodyShop', 'siemens.read_object  ·  01_BodyShop → Automation XML'],
     answer: 'Ja. In Netzwerk 2 verhindert robot2.Error die Freigabe statConveyor. Beide Roboter müssen fehlerfrei sein, statAuto und statStart müssen anliegen.',
     proof: '01_BodyShop · NW 2 · Start Conveyor\n813 ms beim ersten MCP-Abruf · 2,22 ms mit Cache',
     mode: 'Codex CLI im Projektordner',
@@ -30,7 +30,7 @@ const demos = [
     title: 'ChatGPT Desktop',
     start: 'ChatGPT    /    Lokale MCP-App · Siemens',
     prompt: 'Welche HMI-Bilder sollte ich vor einem Umbau der Roboter vergleichen?',
-    tools: ['search_objects  ·  HmiScreen', 'read_object  ·  Bildvariablen vergleichen'],
+    tools: ['siemens.search_objects  ·  HmiScreen', 'siemens.read_object  ·  Bildvariablen vergleichen'],
     answer: 'Vergleiche Robot_Left und Robot_Right. Beide referenzieren die Schweißpunkte 1, 2 und 3. Prüfe bei einer Umbenennung alle drei Zuordnungen auf beiden Seiten.',
     proof: '02_ECar_BodyShop_Application_Robot_Left\n02_ECar_BodyShop_Application_Robot_Right',
     mode: 'ChatGPT Desktop mit lokalem Plugin',
@@ -41,7 +41,7 @@ const demos = [
     title: 'Claude Desktop',
     start: 'Claude    /    Lokaler Server · siemens',
     prompt: 'Wie groß ist die HMI-Seite des ECar-Projekts im Vergleich zum SPS-Programm?',
-    tools: ['list_sources  ·  ECar', 'describe_source  ·  4.798 Objekte'],
+    tools: ['siemens.list_sources  ·  ECar', 'siemens.describe_source  ·  4.798 Objekte'],
     answer: 'Ich finde 308 HMI-Bilder, 270 WinCC-Skripte und 139 HMI-Variablentabellen. Dem stehen 212 SPS-Bausteine gegenüber. Die Anzahl allein sagt wenig über die Komplexität aus.',
     proof: 'ECar · V20    /    Projektarchiv · 306,6 MB',
     mode: 'Claude Desktop mit lokaler Konfiguration',
@@ -99,14 +99,57 @@ $('#replay').onclick=()=>{position=0;playing=true;update()}
 selectDemo(0)
 new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;update()}, {threshold:.28}).observe($('.stage'))
 
-all('[data-point]').forEach(button=>button.onclick=()=>{
-  const number=Number(button.dataset.point), x=450+(number-2)*62
-  all('[data-point]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
-  $('#signal').setAttribute('d','M90 86Q290 8 '+x+' 226Q610 8 810 86')
-  $('#spot').setAttribute('cx',x)
-  $('#sparks').setAttribute('transform','translate('+(x-450)+' 0)')
-  show('.tag','BodyShop_WeldingPoint'+number)
-})
+// Selected findings from one MCP session. Do not reuse these IDs for another project.
+const references = [
+  {
+    id: 3793, path: 'HMI_RT_PC / 09_Details', name: '02_ECar_BodyShop_Details',
+    uses: [['Circle_2','BackgroundColor'],['Text_13','Text']],
+    meaning: 'Die Variable kommt sowohl in der Hintergrundfarbe des Kreises als auch im Anzeigetext vor.'
+  },
+  {
+    id: 3814, path: 'HMI_RT_PC / 01_Settings', name: '10_Settings',
+    uses: [['Faceplate container_3','InterfaceValues'],['Faceplate container_4','InterfaceValues']],
+    meaning: 'Prüfe die Schnittstellen beider Faceplate-Instanzen. Der Variablenname kommt in beiden Zuordnungen vor.'
+  },
+  {
+    id: 3784, path: 'HMI_RT_11 / 01 - Overview PopUps', name: '01_Overview_BodyShop',
+    uses: [['txtRecipeFlavouring_unit_1','Text'],['Circle_2','BackgroundColor']],
+    meaning: 'Auch das Übersichtsbild auf dem Panel nutzt die Variable für einen Text und die Kreisfarbe.'
+  }
+]
+function openResult(index) {
+  const ref = references[index]
+  all('[data-result]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)))
+  show('#result-path',ref.path+' / Layer_0')
+  show('#result-name',ref.name)
+  const rows = ref.uses.map(([name,property])=>{
+    const row = document.createElement('div')
+    const field = document.createElement('code')
+    field.textContent = property
+    row.append(name,field)
+    return row
+  })
+  $('#properties').replaceChildren(...rows)
+  show('#meaning',ref.meaning)
+  show('#payload',JSON.stringify({name:'read_object',arguments:{source:'test',id:ref.id,offset:0,limit:32000}},null,2))
+}
+all('[data-result]').forEach((el,i)=>el.onclick=()=>openResult(i))
+openResult(0)
+
+$('.copy').onclick = async function(){
+  const target = document.getElementById(this.dataset.copy)
+  try {
+    await navigator.clipboard.writeText(target.textContent)
+    this.textContent='Kopiert ✓'
+  } catch {
+    const range=document.createRange()
+    range.selectNodeContents(target)
+    window.getSelection().removeAllRanges()
+    window.getSelection().addRange(range)
+    this.textContent='Text markiert'
+  }
+  setTimeout(()=>{this.textContent='Frage kopieren'},2200)
+}
 
 let started=0, timer
 function displayTime(){
@@ -144,9 +187,11 @@ $('#scan').onclick=()=>{
   cells.forEach(cell=>cell.className='')
   let i=0
   const next=()=>{
+    show('#scan-call','search_objects({ source: "Linie_'+pad(i+1)+'", kind: "FB", query: "FB41" })')
     cells[i].className=hits.includes(i+1)?'hit':'done'
     i++
     if(i===48){
+      show('#scan-call','48 × search_objects  →  6 Projekte mit Treffern')
       show('#summary','Treffer in Linie '+hits.map(pad).join(', '))
       show('#scan','Erneut prüfen')
       $('#scan').disabled=false
@@ -166,16 +211,6 @@ if(!reduced){
     }
   }),{threshold:.08})
   all('.reveal').forEach(el=>observer.observe(el))
-  const slices=all('.slice')
-  let pending=false
-  function move(){
-    pending=false
-    const p=clamp(scrollY/Math.max(1,$('.hero').offsetHeight-260))
-    slices.forEach((s,i)=>s.style.transform='translate('+((i-3)*20*p)+'px,'+(-Math.sin(i*.72)*36*p)+'px)')
-    all('.callout').forEach(c=>c.style.opacity=1-clamp(p*2.7))
-  }
-  addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(move)}},{passive:true})
-  move()
 }
 
 const contacts = all('[data-input]')
