@@ -1,70 +1,118 @@
 <!doctype html>
 <html lang="de">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Siemens Project File MCP · JFK Solutions</title>
-<meta name="description" content="TIA-, STEP-7- und STEP-5-Projekte aus dem eigenen KI-Client untersuchen. Lokaler MCP-Server für macOS, Linux und Windows.">
+<title>Siemens Project File MCP — JFK Solutions</title>
+<meta name="description" content="Entdecke in vier animierten Beispielen, wie Claude und Codex mit einem lokalen MCP-Server Siemens-Projekte durchsuchen. Mit echten Messwerten aus der ECar-Demo.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="fonts/space.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<header><a class="brand" href="#"><span class="mark">///</span> JFK Solutions</a><nav><a href="#beispiele">Beispiele</a><a href="#systeme">Systeme</a><a href="https://github.com/jfk-solutions/siemens-project-file-mcp#readme">GitHub ↗</a></nav></header>
-<main>
+<script defer src="rack.js"></script><script defer src="examples.js"></script>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 42 30" width="29" aria-hidden="true"><path fill="currentColor" d="M0 29 11 1h8L8 29zm11 0L22 1h8L19 29zm11 0L33 1h8L30 29z"/></svg> JFK Solutions</a>
+<div><a href="#demo">Demos</a><a href="#hmi">WinCC</a><a href="#tempo">Tempo</a><a href="#technik">Technik</a></div>
+<a class="git" href="https://github.com/jfk-solutions/siemens-project-file-mcp">GitHub ↗</a></nav></header>
+<main id="top">
 <section class="hero">
-<div>
-<small><i></i> Siemens Project File MCP &nbsp; / &nbsp; Preview</small>
-<h1>Frag deine<br><em>SPS-Projekte.</em></h1>
-<p>Vom Bedienbild bis zum Baustein. Untersuche TIA-, STEP-7- und STEP-5-Projekte direkt in deinem KI-Client. Ohne TIA Portal.</p>
-<div class="links"><a class="button" href="#beispiele">Beispiele ansehen ↓</a><a href="https://github.com/jfk-solutions/siemens-project-file-mcp#start">Einrichten ↗</a></div>
+<div class="intro">
+<p class="product">Siemens Project File MCP</p>
+<h1>Was steuert was?</h1>
+<p>Frag Claude oder Codex, wie deine Anlage funktioniert. <br>Direkt aus dem Siemens-Projekt. Ohne TIA Portal.</p>
+<div class="actions"><a class="primary" href="#player"><svg viewBox="0 0 12 14" width="12" aria-hidden="true"><path fill="currentColor" d="M1 1L11 7 1 13Z"/></svg> Demos ansehen</a><a class="link" href="#tempo">Messwerte <span>↘</span></a></div>
 </div>
-<div class="diagram" aria-label="Schema des lokalen MCP-Servers zwischen Projektarchiv, Steuerung und KI-Client">
-<svg viewBox="0 0 510 406" role="img" aria-label="Projekt und CPU sind über MCP mit dem KI-Client verbunden">
-<defs>
-<pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#355552"/></pattern>
-<linearGradient id="face" x2="0.9" y2="1"><stop stop-color="#28524e"/><stop offset="1" stop-color="#112526"/></linearGradient>
-<g id="layer" stroke-linejoin="round"><path d="M142 169 257 110 372 169V194L257 254 142 194Z" fill="#0b2526"/><path d="M142 169 257 110 372 169 257 229Z" fill="url(#face)"/><path d="M257 229V254 M160 190l32 17 M331 224l21-11" /></g>
-</defs>
-<rect width="510" height="406" fill="url(#grid)"/>
-<g stroke="#649d92" fill="none" stroke-width="1.5">
-<path d="M94 86v38l84 43M420 86v38l-83 43M257 286v65"/>
-<path d="M72 54h17l6 7h20v25H72Z M72 66h43M401 49h38v37h-38Z M409 49v37m10-37v37m10-37v37"/>
-<use href="#layer" y="58"/><use href="#layer" y="29"/>
-<use href="#layer" stroke="#adf69e"/>
-<path d="M94 90v34l84 43M420 90v34l-83 43M257 315v36" stroke="#bdffa5" stroke-dasharray="4 7"/>
-</g>
-<g fill="#c6ffaf"><circle cx="94" cy="124" r="4"/><circle cx="420" cy="124" r="4"/><circle cx="257" cy="350" r="4"/></g>
-<g text-anchor="middle" fill="#cef1e5" font-size="13" letter-spacing="2"><text x="94" y="33">PROJEKT</text><text x="420" y="33">CPU</text><text x="257" y="381">KI-CLIENT</text>
-<text fill="#c6ffaf" font-weight="bold" font-size="39" transform="matrix(.95 .49 -.95 .49 249 174)">MCP</text></g>
-</svg></div>
+<figure id="machine">
+<svg id="rack" viewBox="0 0 760 670" role="img" aria-label="Räumliche Illustration einer SPS mit CPU, Ein- und Ausgabemodulen"></svg>
+<div class="callout left">01_BodyShop <b>FB</b></div>
+<div class="callout right">WeldingPoint2 <b>INT</b></div>
+</figure>
 </section>
-<section id="beispiele">
-<small>01 &nbsp; / &nbsp; Praxisbeispiele</small>
-<h2>Welche Frage hast du?</h2>
-<div class="tabs"><button aria-pressed="true">TIA &amp; HMI</button><button aria-pressed="false">STEP 7</button><button aria-pressed="false">S7-1500</button></div>
-<article aria-live="polite">
-<div><small>Beispiel mit fiktiven Daten</small>
-<h3 id="question">Wo wird der Füllstand angezeigt?</h3>
-<p id="answer">Im Bild „Tankübersicht“ zeigt der Balken „Behälter 1“ den Wert von Level_01. Die HMI-Variable ist mit Tank.Level verbunden.</p></div>
-<div class="code"><small id="tools">search_objects &nbsp; → &nbsp; read_object</small>
-<pre id="result">WinCCUnifiedScreen   Tankübersicht
-  └─ Behälter 1      Level_01
+<section class="cinema" id="demo">
+<div class="wrap">
+<div class="reveal"><p class="eyebrow">Vier Clients. Ein Projekt.</p>
+<h2>Zeig mir, wie.</h2><p class="lead">Wähle deinen Client und sieh zu, wie aus einer Frage eine überprüfbare Fundstelle wird.</p></div>
+<div id="player" class="tabs" role="group" aria-label="Demo auswählen">
+<button aria-pressed="true" data-client="0">Claude Code <span>CLI</span></button>
+<button aria-pressed="false" data-client="1">Codex CLI</button>
+<button aria-pressed="false" data-client="2">ChatGPT App</button>
+<button aria-pressed="false" data-client="3">Claude App</button>
+</div>
+<div class="stage">
+<div id="window">
+<div class="titlebar"><span class="dots"></span><strong id="client">Claude Code</strong><span> ECar · V20</span></div>
+<div id="scene">
+<div class="start" id="start"></div>
+<div id="prompt"></div>
+<div id="tools"></div>
+<div id="answer"></div>
+<div id="proof"></div>
+</div></div>
+<div class="controls"><button id="pause" aria-label="Pause">Ⅱ</button><div class="track"><div id="progress"></div></div><button id="replay" aria-label="Demo wiederholen">↻</button></div>
+</div>
+<div class="caption"><div><strong id="mode"></strong><p id="setup"></p></div><a id="guide" href="https://github.com/jfk-solutions/siemens-project-file-mcp#start">Client-Doku ↗</a></div>
+<p class="note">Animierte Beispiele auf Basis des Siemens-ECar-Projekts. Die Dialoge sind nachgestellt, die Wiedergabezeit ist frei gewählt.</p>
+</div></section>
 
-WinCCTagTable        Prozesswerte
-  └─ Level_01        Tank.Level</pre></div>
-</article>
+<section id="hmi" class="wrap section">
+<div class="reveal"><p class="eyebrow">WinCC im Detail</p>
+<h2>Zwei Roboter.<br>Ein Schweißpunkt?</h2>
+<p class="lead">„Wenn ich Schweißpunkt 2 links ändere, kann das auch die Anzeige rechts beeinflussen?“</p></div>
+<div class="assembly reveal">
+<div class="machinebar"><span>BodyShop</span><span>Siemens ECar &nbsp; / &nbsp; V20</span></div>
+<svg viewBox="0 0 900 328" aria-label="Schematische Darstellung zweier Schweißroboter mit drei gemeinsamen Signalnamen" role="img">
+<defs>
+<linearGradient id="steel" x2="0.15" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#bac1ce"/></linearGradient>
+<linearGradient id="motor" x2="0.6" y2="1"><stop stop-color="#535a6b"/><stop offset="1" stop-color="#15191f"/></linearGradient>
+<g id="arm" stroke="#9198a3" stroke-width="1">
+<path d="M76 276h151l-16-32H92Z" fill="url(#motor)"/>
+<path d="M113 246V188L58 96l53-29 66 124v55Z" fill="url(#steel)"/>
+<path d="M80 79l127-45 114 108-22 26-112-76-88 20Z" fill="url(#steel)"/>
+<path d="M99 77l106-28 91 88-99-66-94 24Z" fill="#9098a7"/>
+<path d="M301 135l53 39-21 25-43-42Z" fill="url(#motor)"/>
+<path d="M344 186l37 28" stroke="#555f6d" stroke-width="9"/>
+<g fill="url(#motor)"><circle cx="144" cy="210" r="36"/><circle cx="90" cy="86" r="34"/><circle cx="200" cy="64" r="28"/><circle cx="305" cy="152" r="22"/></g>
+<g fill="url(#steel)"><circle cx="144" cy="210" r="23"/><circle cx="90" cy="86" r="21"/><circle cx="200" cy="64" r="17"/><circle cx="305" cy="152" r="13"/></g>
+</g></defs>
+<ellipse cx="451" cy="277" rx="415" ry="15" fill="#e0e3e9"/>
+<g class="robot robot-l"><use href="#arm"/></g><g class="robot robot-r"><use href="#arm" transform="translate(900 0) scale(-1 1)"/></g>
+<path d="M331 259l21-33h196l21 33Z" fill="url(#steel)" stroke="#b1b8c5"/>
+<path d="M140 283H760" stroke="#bec5ce"/>
+<g id="sparks" stroke="#1468ff" stroke-width="2"><path d="M450 207v-23m11 27 16-21m-39 21-16-21m46 31 16-5m-52 5-16-5"/></g><path id="signal" d="M90 86Q290 8 450 226Q610 8 810 86" stroke="#1468ff" stroke-width="3" stroke-dasharray="7 7" class="flow" fill="none"/>
+<g fill="#1468ff"><circle cx="90" cy="86" r="7"/><circle cx="810" cy="86" r="7"/><circle id="spot" cx="450" cy="226" r="9"/></g>
+<g font-family="Mono, monospace" fill="#394151" font-size="16" text-anchor="middle"><text x="145" y="313">Robot_Left</text><text x="755" y="313">Robot_Right</text></g>
+</svg>
+<div class="points" aria-label="Schweißpunkt auswählen"><button data-point="1" aria-pressed="false">Punkt 1</button><button data-point="2" aria-pressed="true">Punkt 2</button><button data-point="3" aria-pressed="false">Punkt 3</button></div>
+<div class="tag" aria-live="polite">BodyShop_WeldingPoint2</div>
+</div>
+<div class="answergrid reveal"><h3>Beide Bilder verwenden dieselben drei Variablennamen.</h3><div><p>Eine Änderung kann also beide Anzeigen betreffen. Für eine sichere Aussage musst du noch die Geräte und Verbindungen vergleichen. Aus den Namen allein folgt keine gemeinsame Ansteuerung der Roboter.</p><p class="note">Schematische Darstellung der gefundenen HMI-Referenzen. Der Server liest die Bildstruktur und Skripte aus. Ein Screenshot-Export ist nicht enthalten.</p></div></div>
 </section>
-<section id="systeme">
-<small>02 &nbsp; / &nbsp; Kompatibilität</small>
-<h2>Am Schreibtisch und an der Anlage.</h2>
-<dl>
-<dt>TIA Portal</dt><dd>Archive und entpackte Projekte, Bausteine, Variablen und WinCC-Inhalte. TiaFileFormat-Lizenz erforderlich.</dd>
-<dt>STEP 7 &amp; STEP 5</dt><dd>Offline in Bausteinen, Daten und Symbolen suchen. Auf macOS, Linux und Windows.</dd>
-<dt>S7-1500</dt><dd>Online-Bausteine, Signale, Flanken und gespeicherte Traces. Schreibzugriff ist standardmäßig gesperrt.</dd>
-<dt>S7-300 / 400</dt><dd>Online-Zugriff über die native Windows-Bibliothek. Signale und MC7-Bausteine lesen, einzelne Werte gezielt schreiben.</dd>
-</dl>
-<p class="notice">Entwicklungsvorschau · TIA V20, STEP 7 und synthetische STEP-5-Daten auf macOS getestet. Die Validierung mit realen CPUs steht aus. Für alle Funktionen ist eine gültige TiaFileFormat-Lizenz erforderlich.</p>
+
+<section id="tempo" class="speed"><div class="wrap section">
+<div class="reveal"><p class="eyebrow">Praxistest · Siemens ECar V20</p><h2>Vom Archiv zum Signal.</h2><p class="lead">306,6 MB. 4.798 Objekte. Wir haben gemessen, wie lange es dauert, beide Roboterbilder aus dem Archiv zu lesen und die drei Signalnamen zu vergleichen.</p></div>
+<div class="times reveal"><div><strong>930</strong> ms<p>Erster Abruf</p></div><div><strong>4,45</strong> ms<p>Erneuter Abruf</p></div></div>
+<div class="comparison reveal">
+<div><h3>Project File MCP</h3><p>Archiv direkt durchsuchen, zwei Bilder auslesen und die Namen im Testclient vergleichen.</p><div class="bar"><i></i></div><small>0,930 Sekunden · gemessen</small></div>
+<div><h3>TIA Portal V20</h3><p>Archiv dearchivieren, Projekt öffnen, beide HMI-Bilder aufrufen und die Variablen vergleichen.</p>
+<div class="timer"><button id="clock">Eigene Zeit messen</button><output id="elapsed">00:00,0</output><button aria-label="Stoppuhr zurücksetzen" id="reset">↺</button></div>
+<small id="compare">Keine Vergleichsmessung in TIA Portal verfügbar.</small></div>
+</div>
+<details><summary>So haben wir gemessen</summary><p>macOS arm64 · Apple M6 · .NET 10 · lokales ZAP20-Archiv. Gemessen ab der ersten MCP-Anfrage nach dem Handshake, inklusive stdio, Projekteinlesen, Bildkonvertierung, Seitennavigation und Auswertung im Python-Client. Der erste Wert ist der Median von fünf frischen Prozessen, der zweite der Median der fünf Sitzungsmediane mit je 25 Wiederholungen. Der Betriebssystemcache wurde nicht geleert. <a href="https://github.com/jfk-solutions/siemens-project-file-mcp/blob/main/tests/ecar.py">Messskript ↗</a></p><p>Die Messung enthält weder Modelllaufzeit noch Prozessstart. Für den manuellen Vergleich die Uhr beim Öffnen des Archivs starten und nach dem Abgleich der drei Variablennamen in beiden Bildern stoppen. Die Zeit bleibt in deinem Browser. <a href="https://docs.tia.siemens.cloud/r/en-us/v20/editing-projects/archiving-and-retrieving-projects/retrieving-compressed-project">Ablauf in TIA Portal ↗</a></p></details>
+</div></section>
+
+<section id="flotte" class="wrap section">
+<div class="reveal"><p class="eyebrow">Projektübergreifende Suche</p><h2>Und in 48 Projekten?</h2>
+<p class="lead">„Welche Linien verwenden noch den alten FB41?“ Lass deinen Client alle freigegebenen Archive prüfen und die Treffer zusammenfassen.</p></div>
+<div class="fleet reveal"><div id="cells"></div><div class="scanbar"><button class="primary" id="scan">Beispiel starten</button><span id="summary" aria-live="polite">48 Archive bereit</span></div></div>
+<p class="note">Simulation mit fiktiven Linien. Der Client ruft die Projektsuche je Quelle auf. Das Tempo der Animation ist kein Benchmark.</p>
 </section>
-<section class="end"><small>03 &nbsp; / &nbsp; Einstieg</small><h2>Dein Projekt. Dein KI-Client.</h2>
-<p>Der Server läuft lokal über stdio. Welche Daten an ein KI-Modell gehen, bestimmst du mit der Wahl und Konfiguration deines Clients.</p>
-<a class="button" href="https://github.com/jfk-solutions/siemens-project-file-mcp#start">Zur Einrichtung ↗</a></section>
-</main>
-<footer>JFK Solutions &nbsp; / &nbsp; Siemens Project File MCP <span>Unabhängiges Produkt · Kein Angebot der Siemens AG</span></footer>
-<script src="examples.js"></script>
-</html>
+<section id="technik" class="tech"><div class="wrap section"><p class="eyebrow">Installation</p>
+<h2>Dein Rechner.<br>Dein KI-Client.</h2>
+<details open><summary>Projektdateien und Archive</summary><p>TIA Portal, STEP 7 Classic und STEP 5 auf macOS, Linux und Windows. Der erste Zugriff erstellt ein Verzeichnis, weitere Abfragen nutzen den Cache. Lokal getestet mit TIA V20, STEP 7 und synthetischen STEP-5-Daten auf macOS.</p></details>
+<details><summary>Online-Zugriff auf Steuerungen</summary><p>S7-1500 über S7CommPlus, S7-300 und S7-400 online vorerst nur auf Windows. Schreibzugriffe sind standardmäßig gesperrt. Die Validierung mit realen CPUs steht aus.</p></details>
+<details><summary>Lokaler Betrieb und Lizenz</summary><p>Du brauchst .NET 10, einen MCP-fähigen Client und eine gültige TiaFileFormat-Lizenz. Der Server läuft lokal über stdio. Welche Daten dein Client an ein Modell überträgt, hängt von seiner Konfiguration ab.</p></details>
+<a class="primary" href="https://github.com/jfk-solutions/siemens-project-file-mcp#start">Zur Client-Doku ↗</a>
+</div></section></main>
+<footer class="wrap"><strong>JFK Solutions</strong><span>Unabhängige Entwicklungsvorschau. Kein Angebot der Siemens AG.</span><a href="#top">Nach oben ↑</a></footer>
+</body></html>

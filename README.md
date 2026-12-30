@@ -142,3 +142,13 @@ Mit der Umgebungsvariable `MCP_BENCHMARK=1` misst der Test für jedes STEP-7-Bei
 Die statische Seite in [docs](docs/) lässt sich direkt im Browser öffnen. Für GitHub Pages im Repository „GitHub Actions“ als Quelle auswählen und den manuellen Workflow „Publish product page“ auf `main` starten. Nur der Inhalt von `docs/` wird veröffentlicht.
 
 JFK Solutions · Unabhängiges Produkt. Siemens, SIMATIC, STEP 7 und TIA Portal sind Marken ihrer jeweiligen Inhaber.
+
+### ECar-Messung der Produktseite
+
+Mit einer gültigen lokalen Lizenz und dem Siemens-ECar-Demoarchiv V20 lässt sich die Abfrage der beiden Roboterbilder wiederholen.
+
+```sh
+python3 tests/ecar.py /pfad/zur/ECar-Demo.zap20
+```
+
+Der Test öffnet fünf Serverprozesse nacheinander. Er sucht die Roboterbilder per MCP, liest alle Seiten beider Objekte und vergleicht die Namen der Schweißpunktvariablen. Pro Prozess folgen 25 Wiederholungen mit warmem Projektcache. Die Zeiten schließen den Handshake, die KI-Antwort und den Prozessstart aus. Das Archiv ist nicht im Repository enthalten.
