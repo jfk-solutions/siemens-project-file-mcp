@@ -10,7 +10,7 @@ using Microsoft.Extensions.Logging;
 Console.SetOut(Console.Error);
 Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 // LicenseManager accepts types without providers by default. Require the protected NuGet build.
-if (!HasLicense())
+if (!await HasLicenseAsync())
 {
     Console.Error.WriteLine("A valid TiaFileFormat license is required. Install tiafileformat.license beside SiemensMcp.dll.");
     Environment.ExitCode = 3;
@@ -30,13 +30,16 @@ builder.Services.AddSingleton(_ => new Workspace(sources));
 builder.Services.AddMcpServer().WithStdioServerTransport().WithTools<Tools>();
 await builder.Build().RunAsync();
 
-static bool HasLicense()
+static async Task<bool> HasLicenseAsync()
 {
     try
     {
+        var file = new FileInfo(Path.Combine(AppContext.BaseDirectory, "tiafileformat.license"));
+        if (!file.Exists || file.Length == 0) return false;
+        // Bound provider startup on unattended hosts, including Windows services.
         var type = typeof(TiaFileProvider);
         return Attribute.GetCustomAttribute(type, typeof(LicenseProviderAttribute)) is LicenseProviderAttribute { LicenseProvider: not null }
-            && LicenseManager.IsValid(type);
+            && await Task.Run(() => LicenseManager.IsValid(type)).WaitAsync(TimeSpan.FromSeconds(10));
     }
     catch (Exception)
     {
